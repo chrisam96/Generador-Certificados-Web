@@ -210,8 +210,8 @@ public class Main extends JFrame {
 				| UnsupportedLookAndFeelException e) {
 		}
 		
-		//directorio = setDirectorio();
-		directorio = "D:\\eclipse-workspace\\Certificados\\Certificados-y-Private-Key";
+		directorio = setDirectorio();
+		//directorio = "D:\\eclipse-workspace\\Certificados\\Certificados-y-Private-Key";
 		
 		//-----------------------------------------------------------------
 		//DATOS DE JFRAME
@@ -823,11 +823,6 @@ public class Main extends JFrame {
 		try {
 			
 			switch (osName) {
-				case String s when s.contains("win") ->{					
-					UIManager.setLookAndFeel(
-						"com.sun.java.swing.plaf.windows.WindowsLookAndFeel"
-					);
-				}
 				case String s when s.contains("mac") 
 					|| s.contains("nux")
 					|| s.contains("nix") 
@@ -836,6 +831,11 @@ public class Main extends JFrame {
 					UIManager.setLookAndFeel(
 						UIManager.getSystemLookAndFeelClassName()
 					);					
+				}
+				case String s when s.contains("win") ->{					
+					UIManager.setLookAndFeel(
+						"com.sun.java.swing.plaf.windows.WindowsLookAndFeel"
+					);
 				}
 				
 				default ->{

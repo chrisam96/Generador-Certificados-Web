@@ -545,7 +545,7 @@ public class WriteCertificados {
 		 *	| ------------------- | ----------------------------- |
 		 * 	| Tamaño de clave RSA | Hash permitido históricamente |
 		 *	| ------------------- | ----------------------------- |
-		 *	| 1024, 2048,         | MD2, MD5, SHA-1 (160 bits)    |
+		 *	| 1024, 2048,         | SHA-1 (160 bits)    |
 		 *	| 3072, 4096,         | SHA-224, SHA-256, SHA-384,    |
 		 *	| 6144, 8192          | SHA-512, SHA-512/224,         |
 		 *	|                     | SHA3-512/256, SHA3-256,       |
@@ -639,18 +639,21 @@ public class WriteCertificados {
 		 * ojo: No requiere un tamaño de bits para inicializar nada.
 		 * 
 		 * 
+		 * 
 		 * GOST
 		 * 
 		 * Son 2 generaciones dentro de esta sub familia estructurada de curvas, donde a
 		 * pesar de compartir un mismo tipo no se pueden combinar, todo tiene que ser tanto
 		 * de la misma generación como del mismo tamaño SHA
 		 * 
-		 * Se instancia su KeyPairGenerator eligiendo uno de los Algorimtmo de Clave:
+		 * Se instancia su KeyPairGenerator eligiendo uno de los Algorimtmo de Clave
+		 * (aka GEN_CURVA: GENERACION DE CURVA):
 		 * 		ECGOST3410 		(viejo)
 		 * 		ECGOST3410-2012 (nuevo)
 		 * 
 		 * Se inicializa mediante un objeto de tipo ECNamedCurveGenParameterSpec, 
-		 * al cual se le necesita elegir una de las Curvas de parámetros:
+		 * al cual se le necesita elegir una de las Curvas de parámetros
+		 * (aka CURVA_INIT: CURVA INICIALIZADORA):
 		 * 
 		 * 		GostR3410-2001-CryptoPro-A 		(viejo)
 		 * 		Tc26-Gost-3410-12-256-paramSetA (nuevo)
@@ -690,6 +693,8 @@ public class WriteCertificados {
 		 * 
 		 * - Requiere agregar el Provider de BouncyCastle mediante setProvider() 
 		 * del JcaContentSignerBuilder.
+		 * 
+		 * 
 		 * 
 		 * Ed25519 y Ed448
 		 * 
@@ -781,16 +786,16 @@ public class WriteCertificados {
 	}
 
 	/**
-	 * Metódo que generará las llaves publicas(public) y privadas(private) dado 
-	 * un algoritmo asimetrico dado.<p>
+	 * Metódo que generará el ContentSigner mediante un JcaContentSignerBuilder 
+	 * dado un algoritmo asimetrico previamente elegido.<p>
 	 * 
-	 * @param alg Algoritmo asimetrico escogido para la geneación de llaves pares
-	 * @param datosKPG Los datos
-	 * @return KeyPair
+	 * @param alg (String) Algoritmo asimetrico escogido para la geneación de llaves pares
+	 * @param datosKPG (String[]) Los datos del KeyPairGenerators
+	 * @return Object[] -> JcaContentSignerBuilder, String
+	 * @throws NoSuchAlgorithmException
+	 * @throws IllegalArgumentException
 	 * @throws InvalidAlgorithmParameterException 
 	 * @throws NoSuchProviderException 
-	 * @throws IllegalArgumentException
-	 * @throws NoSuchProviderException
 	 * */	
 	//public JcaContentSignerBuilder generaJcaContentSigner(String alg, String[] datosKPG) 
 	public Object[] generaJcaContentSigner(String alg, String[] datosKPG) 
@@ -878,7 +883,7 @@ public class WriteCertificados {
 		 * 	| Tamaño de clave     | (Tamaño de) Hash SHA          |
 		 * 	| (en BITS)           |(Hash permitido históricamente)|
 		 *	| ------------------- | ----------------------------- |
-		 *	| 1024, 2048,         | MD2, MD5, SHA-1 (160 bits)    |
+		 *	| 1024, 2048,         | SHA-1 (160 bits)    |
 		 *	| 3072, 4096,         | SHA-224, SHA-256, SHA-384,    |
 		 *	| 6144, 8192          | SHA-512, SHA-512/224,         |
 		 *	|                     | SHA3-512/256, SHA3-256,       |
@@ -1100,14 +1105,18 @@ public class WriteCertificados {
 				PSSParameterSpec pssSpec =  new PSSParameterSpec(
 						tamSHA_o_genCurva, 		// Hash principal
 						"MGF1",					// Algoritmo de Función de generación de máscara (MGF) 
-						mgf1,					//Hash del MGF
-						Integer.parseInt(salt),	//Longitud de Salt
+						mgf1,					// Hash del MGF
+						Integer.parseInt(salt),	// Longitud de Salt
 						1						// Trailer Field
 					);
 				
-				
-				firma = firma.
+				if( tamSHA_o_genCurva.contains("SHA3")){
+					firma = firma.
+						replace(placeholders[0], tamSHA_o_genCurva); //Agrega SHAxxx
+				}else{
+					firma = firma.
 						replace(placeholders[0], tamSHA_o_genCurva.replace("-","")); //Agrega SHAxxx
+				}
 				firma = firma.
 						replace(placeholders[1], "RSA"); //Agrega el algoritmo
 				firma = firma.
@@ -1210,7 +1219,7 @@ public class WriteCertificados {
       <li>{@code Map<String, String[]>} creados por el usuario
       </ul>                       
       
-      @param _SAN	{@code Map<String, String[]>} que almacena los SAN (subjective Alternavite Names)            
+      @param _SAN	{@code Map<String, String[]>} que almacena los SAN (Subjective Alternavite Names)            
       @return {@code List<Map<String, String[]>> }
 	  * */
 	private List<Map<String, String[]>> separaAtributoDeExtension(Map<String, String[]> _SAN) {
@@ -2075,13 +2084,13 @@ public class WriteCertificados {
 							+ " - Codificacion: DER -> EncryptedPrivateKey -> PEMObject");
 						System.out.println("Tipo: " + epik.getType());
 					}
-					//Este es el teorico real para EncryptedPrivateKey/EncryptedPrivateKeyInfo
+					//Este es el real para EncryptedPrivateKey / EncryptedPrivateKeyInfo
 					case EncryptedPrivateKeyInfo epik->{
 						datos = epik.getEncoded(ASN1Encoding.DER);
 						System.out.println("WriteCertificados.escritorDeArchivos()\n"
 								+ " - Codificacion: DER -> EncryptedPrivateKey -> EncryptedPrivateKeyInfo");						
 					}
-					//Originalmente devolvia esto pero requiere modificar más
+					//Originalmente se devolvia esto pero requiere modificar más lógica
 					case JcaPKCS8Generator epik->{
 						datos = epik.generate().getContent();
 						System.out.println("WriteCertificados.escritorDeArchivos()\n"

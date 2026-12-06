@@ -105,7 +105,7 @@ public class ReadCertificados {
 		 * //6: Sujeto Emisor del Certificado (javax.security.auth.x500.X500Principal)
 		 * //7: Fecha de Inicio de Validez (Date)
 		 * //8: Fecha de Fin de Vigencia (Date)
-		 * //9: Tipo
+		 * //9: Tipo de Certificado
 		 * //10: PrivateKey
 		 * //11: PublicKey 
 		 * */
@@ -119,7 +119,7 @@ public class ReadCertificados {
 		 * 
 		 * A. Se determina la codificación del archivo
 		 * 		- PEM: compatible con PEMParser 
-		 * 		- DER: ligago a ASN.1
+		 * 		- DER: ligado a la estructuras ASN.1
 		 * 
 		 * B. Se determina que formato de estructura tiene
 		 * 		- PKCS#1 RSA
@@ -210,13 +210,14 @@ public class ReadCertificados {
 	 * <pre>
 	 * 0: Se agrega el Certifcado - X509Certificate
 	 * 1: Algoritmo de Firma - (String)
-	 * 2: Public Key - (java.security.PublicKey)
-	 * 3: Algoritmo de Public Key - (String)
-	 * 4: Sujeto Dueño del Certificado - (javax.security.auth.x500.X500Principal)
-	 * 5: Sujeto Emisor del Certificado - (javax.security.auth.x500.X500Principal)
-	 * 6: Fecha de Inicio de Validez - (Date)
-	 * 7: Fecha de Fin de Vigencia - (Date)
-	 * 8: Tipo de Certificado - (String)
+	 * 2: Identificador OID del Algoritmo de Firma (String)
+	 * 3: Public Key - (java.security.PublicKey)
+	 * 4: Algoritmo de Public Key - (String)
+	 * 5: Sujeto Dueño del Certificado - (javax.security.auth.x500.X500Principal)
+	 * 6: Sujeto Emisor del Certificado - (javax.security.auth.x500.X500Principal)
+	 * 7: Fecha de Inicio de Validez - (Date)
+	 * 8: Fecha de Fin de Vigencia - (Date)
+	 * 9: Tipo de Certificado - (String)  
 	 * </pre>
 	 * 
 	 * @param certiRuta Ruta donde se encuentra el Certificado

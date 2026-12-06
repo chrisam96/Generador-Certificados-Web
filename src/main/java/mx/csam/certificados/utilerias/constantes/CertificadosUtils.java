@@ -63,7 +63,7 @@ public final class CertificadosUtils {
 	// --------------------------------------------------------------------
 	// INICIALIZADORES PARA KEY_PAIR_GENERATOR		
 
-	//Verificar si se puede MENOS DE 2048
+	//Lista de tamaños de clave (en bits) para la KeyPairGenerator
 	public static String [] lista_todos_tamanio_de_clave_KPG = {"1024", "2048", "3072", "4096", "6144", "8192"};
 	
 	//Listas de algoritmo HASH de la familia SHA
@@ -372,9 +372,10 @@ public final class CertificadosUtils {
 			public static final String[] gen_curva
 				= new String[] {"ECGOST3410", "ECGOST3410-2012 (256)", "ECGOST3410-2012 (512)"};
 			
+			//Curva_Init: CURVA INICIALIZADORA
 			/** 
-			 * Devuelve una {@code MultiValueMap<String,String>} (aka {@code LinkedHashMap<String,ArrayList<String>>}) dividido por la generación del
-			 * algoritmo y la cantidad de BITS empleada.
+			 * Devuelve una {@code MultiValueMap<String,String>} (aka {@code LinkedHashMap<String,ArrayList<String>>}) 
+			 * dividido por la generación del algoritmo y la cantidad de BITS empleada.
 			 * 
 			 * La lista esta dividida en 
 			 * <ul>
@@ -382,7 +383,7 @@ public final class CertificadosUtils {
 			 * 	<li> Algoritmos nuevos: ECGOST3410-2012 (2012)
 			 * </ul>
 			 * 
-			 * La lista  de algoritmos nuevos esta subdividida en la cantidad de bit 
+			 * La lista de algoritmos nuevos esta subdividida en la cantidad de bit 
 			 * <ul>
 			 * 	<li> 256
 			 * 	<li> 512
@@ -869,8 +870,15 @@ public final class CertificadosUtils {
 	/* GENERADOR DE FIRMAS DEL KEY_PAIR_GENERATOR 
 	 PARA ALGORITMOS DE CURVAS ELIPTICAS */
 	
-	/**</pre>
-	* */
+	/**
+	 * Devuelve el algoritmo de la firma en base a 
+	 * la generación de la curva y la curva inicializadora
+	 * pasadas como argumentos (String). <br><br>
+	 * Esto solo aplica para el algoritmo GOST
+	 * @param genCurva (String) Generación de la curva
+	 * @param curvaInit (String) Curva inicializadora
+	 * @return String
+	 */
 	public static String firmaEnGOST(String genCurva, String curvaInit ) {
 		
 		//Firma para los Nuevos
@@ -893,7 +901,9 @@ public final class CertificadosUtils {
 	
 	/**
 	 * Devuelve el algoritmo de la firma en base a la curva inicializadora
-	 * pasada como argumento (String).
+	 * pasada como argumento (String). 
+	 * <br><br>
+	 * Esto solo aplica para el algoritmo EC (ECDSA)
 	 * <p>
 	 * Consta de varios pasos para elegir el tamaño adecuado del hash SHA 
 	 * siendo:
@@ -1037,15 +1047,15 @@ public final class CertificadosUtils {
 		
 	public static final Map<String, ASN1Encodable> mapa_lista_abrev_objetos_ASN1Encodable(String valor) {	
 		
-		final Map<String, ASN1Encodable> mapa = new HashMap<String, ASN1Encodable>();
+		Map<String, ASN1Encodable> mapa = new HashMap<String, ASN1Encodable>();
 		
 		mapa.put("OID", new ASN1ObjectIdentifier(valor));
 		mapa.put("DERUTF8", new DERUTF8String(valor));
-		mapa.put("ASN1Integer_v2", new ASN1Integer(0L));//Long
 		mapa.put("ASN1Integer", new ASN1Integer(new BigInteger(valor)) );
+		mapa.put("ASN1Integer_v2", new ASN1Integer(0L));//Long
 		mapa.put("ASN1Time", new ASN1GeneralizedTime(valor));
-		mapa.put("ASN1Enum_v2", new ASN1Enumerated(0));//Integer
 		mapa.put("ASN1Enum", new ASN1Enumerated(new BigInteger(valor)));//BigInteger
+		mapa.put("ASN1Enum_v2", new ASN1Enumerated(0));//Integer
 		mapa.put("default", new DERUTF8String(valor));
 		
 		return mapa;

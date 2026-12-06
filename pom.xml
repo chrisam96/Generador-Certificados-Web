@@ -6,11 +6,12 @@
 	<parent>
 		<groupId>org.springframework.boot</groupId>
 		<artifactId>spring-boot-starter-parent</artifactId>
-		<version>3.4.12</version>
+		<version>3.5.16</version>
 		<relativePath /> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>Certificados</groupId>
-	<artifactId>Certificados-y-Private-Key</artifactId>
+	<!-- artifactId>Certificados-y-Private-Key</artifactId -->
+	<artifactId>certificados-keys</artifactId>
 	<version>1</version>
 	<name>Certificados</name>
 	<description>Certificados y LLave Privada en Java</description>
@@ -37,18 +38,18 @@
 			<artifactId>spring-boot-starter-actuator</artifactId>
 		</dependency>
 
-<!-- 		<dependency>
+		<!-- 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-web</artifactId>
 		</dependency>
 -->
-		
+
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-test</artifactId>
 			<scope>test</scope>
 		</dependency>
-		
+
 
 		<!-- Bouncy Castle Provider-->
 		<dependency>
@@ -83,70 +84,91 @@
 		</dependency>
 
 		<dependency>
-		    <groupId>org.junit.jupiter</groupId>
-		    <artifactId>junit-jupiter-params</artifactId>
-		    <!--<version>5.12.2</version>-->
+			<groupId>org.junit.jupiter</groupId>
+			<artifactId>junit-jupiter-params</artifactId>
+			<!--<version>5.12.2</version>-->
 			<version>5.14.3</version>
-		    <scope>test</scope>
+			<scope>test</scope>
 		</dependency>
-		   
-		<!-- Mockito -->		
-	    <dependency>
-	        <groupId>org.mockito</groupId>
-	        <artifactId>mockito-core</artifactId>
-	        <version>5.20.0</version>
-	        <scope>test</scope>
-	    </dependency>
-	    
-	    <!-- Java FX -->
-        <dependency>
-	        <groupId>org.openjfx</groupId>
-	        <artifactId>javafx-controls</artifactId>
-	        <version>21.0.12</version>
-	    </dependency>
-	
-	    <dependency>
-	        <groupId>org.openjfx</groupId>
-	        <artifactId>javafx-fxml</artifactId>
-	        <version>21.0.12</version>
-	    </dependency>
-		
+
+		<!-- Mockito -->
+		<dependency>
+			<groupId>org.mockito</groupId>
+			<artifactId>mockito-core</artifactId>
+			<version>5.20.0</version>
+			<scope>test</scope>
+		</dependency>
+
+		<!-- Java FX -->
+		<dependency>
+			<groupId>org.openjfx</groupId>
+			<artifactId>javafx-controls</artifactId>
+			<version>21.0.12</version>
+		</dependency>
+
+		<dependency>
+			<groupId>org.openjfx</groupId>
+			<artifactId>javafx-fxml</artifactId>
+			<version>21.0.12</version>
+		</dependency>
+
 		<!-- TestFX: Para testear a Java FX-->
 		<dependency>
-		    <groupId>org.testfx</groupId>
-		    <artifactId>testfx-core</artifactId>
-		    <version>4.0.18</version>
-		    <scope>test</scope>
+			<groupId>org.testfx</groupId>
+			<artifactId>testfx-core</artifactId>
+			<version>4.0.18</version>
+			<scope>test</scope>
 		</dependency>
+		
 		<dependency>
-		    <groupId>org.testfx</groupId>
-		    <artifactId>testfx-junit5</artifactId>
-		    <version>4.0.18</version>
-		    <scope>test</scope>
+			<groupId>org.testfx</groupId>
+			<artifactId>testfx-junit5</artifactId>
+			<version>4.0.18</version>
+			<scope>test</scope>
 		</dependency>
 
 		<!-- AssertJ para JUnit 5-->
 		<dependency>
-		    <groupId>org.assertj</groupId>
-		    <artifactId>assertj-core</artifactId>
-		    <version>3.27.7</version>
-		    <scope>test</scope>
+			<groupId>org.assertj</groupId>
+			<artifactId>assertj-core</artifactId>
+			<version>3.27.7</version>
+			<scope>test</scope>
 		</dependency>
-		
-	    <!-- Librería Oficial JCalendar de Kai Toedter -->
-	    <dependency>
-	        <groupId>com.toedter</groupId>
-	        <artifactId>jcalendar</artifactId>
-	        <version>1.4</version>
-	    </dependency>
+
+		<!-- Librería Oficial JCalendar de Kai Toedter -->
+		<dependency>
+			<groupId>com.toedter</groupId>
+			<artifactId>jcalendar</artifactId>
+			<version>1.4</version>
+		</dependency>
 
 	</dependencies>
 
 	<build>
 		<plugins>
+			<!-- El plugin se encarga de configurar la  
+			clase principal del proyecto -->
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-jar-plugin</artifactId>
+				<version>3.4.2</version>
+				<configuration>
+					<archive>
+						<manifest>
+							<addClasspath>true</addClasspath>
+							<mainClass>mx.csam.certificados.GUI.Main</mainClass>
+						</manifest>
+					</archive>
+				</configuration>
+			</plugin>
+
+
 			<plugin>
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-maven-plugin</artifactId>
+				<configuration>
+					<mainClass>mx.csam.certificados.GUI.Main</mainClass>
+				</configuration>
 			</plugin>
 
 			<!-- El plugin Apache Maven Surefire Plugin 
@@ -172,19 +194,19 @@
 
 				</configuration>
 			</plugin>
-			
+
 			<!-- Java FX -->
 			<plugin>
-	            <groupId>org.openjfx</groupId>
-	            <artifactId>javafx-maven-plugin</artifactId>
-	            <version>0.0.8</version>
-	
-	            <configuration>
-	                <mainClass>
-	                    mx.csam.certificados.GUI.CertificadosController
-	                </mainClass>
-	            </configuration>
-	        </plugin>
+				<groupId>org.openjfx</groupId>
+				<artifactId>javafx-maven-plugin</artifactId>
+				<version>0.0.8</version>
+
+				<configuration>
+					<mainClass>
+						mx.csam.certificados.GUI.CertificadosController
+					</mainClass>
+				</configuration>
+			</plugin>
 		</plugins>
 	</build>
 
