@@ -1,9 +1,9 @@
 # GENERADOR DE CERTIFICADOS & PRIVATE KEYS (WEB): Java 21 + BouncyCastle + JUnit 5
 Aplicación de escritorio cuyo propósito es servir de herramienta criptográfica local (y demostración de codificación) en la generación de **_certificados X.509_** incluyendo el par de **_llaves privada_** y pública (KeyPair). 
 
-La app trabaja con una variedad de **_algoritmos asímetricos ("RSA", "DSA", "EC", "Ed25519", "Ed448", "GOST" y "RSA-PSS"_** ) para el _certificado_, el tamaño de bits o curva inicializadora para el _par de llaves_ (**_KeyPair_**), así como el algoritmo simetrico SHA o generación de curva del objeto _firmante_ **_ContentSigner (JcaContentSignerBuilder)_** usando la librería de **BouncyCastle**.
+La app trabaja con una variedad de **_algoritmos asímetricos ("RSA", "DSA", "EC", "Ed25519", "Ed448", "GOST" y "RSA-PSS"_** ) para el _certificado_, el tamaño de bits o curva inicializadora para el _par de llaves_ (**_KeyPair_**), así como el _algoritmo simetrico SHA o generación de curva_ para iniciar el objeto _firmante_ **_ContentSigner (JcaContentSignerBuilder)_** usando la librería de **BouncyCastle**.
 
-Esta aplicación es autocontenida en un solo artefacto, es decir, en un solo .jar y cuya interfaz gráfica (GUI) esta hecha en Java Swing.
+Esta aplicación es autocontenida en un solo artefacto, es decir, en un solo ``.jar`` y cuya interfaz gráfica (GUI) esta hecha en _Java Swing_.
 
 ## Requisitos previos
 Para su correcta ejecución de esta aplicación se debe tener con:
@@ -80,8 +80,8 @@ Para trabajar los archivos se empleo por una personaliación que permita elegir 
     - Serial del certificado
     - Fecha de inicio y fin de vigencia
     - Integración de la Public Key
-- Ciframiento de la Private Key (en caso de haber pedido) mediante
-    - Algoritmo simétrico
+- **Ciframiento de la Private Key** (en caso de haberlo pedido) se tiene una variedad de: 
+    - Algoritmos simétricos
         - Esquema MODERNO PBES2 / PBKFD2		
 		    - AES
 		        - AES_128_CBC
@@ -159,7 +159,7 @@ En cada columna de Param "X" viene el nombre que se le dió al dato
 | Ed25519 | | | |
 | Ed448 | | | |
  
-En base a lo anterior, los posibles tamaños de la clave (en bits) o curvas inicializadoras de cada algoritmo es:
+Con base a lo anterior, los posibles tamaños de la clave (en bits) o curvas inicializadoras por cada algoritmo para el KeyPairGenerator son:
 
 - Tamaños de Clave (en bitS)
     - RSA
@@ -214,9 +214,9 @@ En base a lo anterior, los posibles tamaños de la clave (en bits) o curvas inic
     - Ed25519
     - Ed448
 
-Y con ello para la creación del ContentSigner (que es el objeto firmante del certificado X.509), los posibles valores de inicialización de acuerdo a cada algoritmo son:
+Y con ello, para la creación del ContentSigner (que es el objeto firmante del certificado X.509), los posibles valores de inicialización de acuerdo a cada algoritmo son:
 
-- Tamaños de Clave (en bitS)
+- Tamaños de Clave (en bits):
     - RSA
         - MD2
         - MD5
@@ -309,6 +309,27 @@ Y con ello para la creación del ContentSigner (que es el objeto firmante del ce
 - Solo requiere pasar el nombre del algoritmo
     - Ed25519
     - Ed448
+
+En caso de querer cifrar la private key (_PKCS#8 / PKCS#1_) se cuenta con una variedad de algoritmos simétricos que junto con una contraseña se emplean para dicho proceso:
+
+- Esquema MODERNO PBES2 / PBKFD2
+    - AES
+        - AES_128_CBC
+        - AES_192_CBC
+        - AES_256_CBC
+    - 3DES
+        - DES3_CBC
+- Esquema HISTORICO CLASICO PBE
+    - DES
+        - PBE_SHA1_2DES
+        - PBE_SHA1_3DES
+    - RC2
+        - PBE_SHA1_RC2_128
+        - PBE_SHA1_RC2_40
+    - RC4
+        - PBE_SHA1_RC4_128
+        - PBE_SHA1_RC4_40
+
 
 ### Lectura y Validación
 
